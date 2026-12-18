@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: marmitaos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-marmita_db}
+      POSTGRES_USER: ${DB_USERNAME:-marmita_db}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env (copie de .env.example)}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - marmitaos_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  marmitaos_postgres_data:

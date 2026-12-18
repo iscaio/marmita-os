@@ -1,0 +1,11 @@
+.tools/
+.env
+*.env
+api/target/
+target/
+app/node_modules/
+app/dist/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

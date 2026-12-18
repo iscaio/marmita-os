@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: marmitaos-api
+  datasource:
+    # Configure DB_URL, DB_USERNAME e DB_PASSWORD via variáveis de ambiente
+    # ou arquivo .env (não versionado). Não há senha padrão.
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/marmita_db}
+    username: ${DB_USERNAME:marmita_db}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+cors:
+  allowed-origins: http://localhost:4200
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+
+jwt:
+  # Defina JWT_SECRET via variável de ambiente/.env com pelo menos 32 caracteres.
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
